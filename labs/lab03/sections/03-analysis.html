@@ -1,0 +1,32 @@
+<section class="panel work-panel">
+ <div class="work-heading"><h2>3. Аналіз результатів</h2><span class="status-pill" id="a3-variant"></span></div>
+ <p>Проаналізуйте розподіл освітленості на планшеті та визначені світлотехнічні характеристики світильника.</p>
+ <div id="a3-missing" class="a3-notice" hidden><p id="a3-missing-text"></p><button id="a3-return" class="control" type="button">До досліду</button></div>
+</section>
+<div id="a3-content" hidden>
+ <section class="panel work-panel">
+  <h2>Розподіл освітленості</h2>
+  <div class="a3-split"><div><div id="a3-board" class="a3-graphic"></div><div class="curve-legend" id="a3-legend"></div></div><div class="a3-side"><h3>Характеристики дослідженої ділянки</h3><dl id="a3-area" class="a3-facts"></dl></div></div><div class="a3-distance-block"><h3>Порівняння відстані від світлового центра С до точки Д</h3><dl id="a3-distance" class="a3-distance-grid"></dl><p class="muted a3-note">Порівняння характеризує узгодженість віртуального вимірювання та розрахунку за спільною геометрією установки.</p></div>
+ </section>
+ <section class="panel work-panel">
+  <h2>Результати вимірювань</h2>
+  <div class="journal-grid" id="a3-measurements"></div>
+ </section>
+ <section class="panel work-panel">
+  <h2>Результати розрахунків</h2>
+  <div class="table-scroll" id="a3-results"></div>
+ </section>
+ <section class="panel work-panel">
+  <h2>Висновок</h2>
+  <ol class="a3-prompts"><li>Охарактеризуйте розташування ізолюкс і зміну освітленості залежно від положення фотоелемента.</li><li>Поясніть вплив відстані та напрямку випромінювання на освітленість. Проаналізуйте отримані світлотехнічні характеристики.</li><li>Порівняйте розраховану відстань із відліком рулетки та зазначте допущення, прийняті під час розрахунків.</li></ol>
+  <label class="a3-label" for="a3-conclusion">Ваш висновок</label><textarea id="a3-conclusion" rows="5" maxlength="3000" placeholder="Сформулюйте висновок за отриманими результатами"></textarea>
+  <details class="instructions"><summary>Контрольні питання для підготовки до захисту</summary><ol><li>Чи допускається з світлотехнічної точки зору в умовах проведеного експерименту вважати світильник РКУ 01×250 точковим джерелом світла?</li><li>Чим обумовлена необхідність нахилу несучої консолі світильника РКУ 01×250 на 15–20° до горизонту?</li><li>Які заходи можна рекомендувати для зниження експлуатаційної вібрації консольних світильників зовнішнього освітлення?</li><li>За рахунок яких заходів можна послабити осліплюючу дію ламп при використанні світильників зовнішнього освітлення?</li></ol></details>
+ </section>
+ <section class="panel work-panel">
+  <h2>Формування протоколу</h2>
+  <div class="a3-identity"><label for="a3-name">ПІБ студента<input id="a3-name" maxlength="150" autocomplete="name"></label><label for="a3-group">Група<input id="a3-group" maxlength="50" autocomplete="off"></label></div>
+  <p id="a3-save" class="muted" role="alert" hidden></p>
+  <div class="a3-actions"><button type="button" class="control" id="a3-back">До розрахунку</button><button type="button" class="control" id="a3-csv">Завантажити CSV</button><button type="button" class="button" id="a3-print">Зберегти протокол / PDF</button></div>
+  <p class="muted">У вікні друку виберіть «Зберегти як PDF», а не Microsoft Print to PDF.</p>
+ </section>
+</div>

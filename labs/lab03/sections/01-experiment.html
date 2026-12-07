@@ -1,0 +1,65 @@
+<section class="panel work-panel intro-panel">
+  <h2>1. Дослідження освітленості</h2>
+  <p><strong>Мета роботи:</strong> дослідити розподіл освітленості, створеної світильником зовнішнього освітлення, побудувати дві ізолюкси та отримати дані для визначення його світлотехнічних характеристик.</p>
+  <form id="variant-form" class="variant-form"><label for="variant-number">Номер варіанта</label><select id="variant-number" required></select><button class="button" type="submit">Застосувати</button><span id="variant-status" class="muted"></span></form>
+  <dl class="parameter-grid" id="parameters"></dl>
+  <details class="instructions"><summary>Порядок виконання досліду</summary><p>Дослідження проводиться з використанням спрощеної навчальної моделі світильника зовнішнього освітлення.</p><ol>
+    <li>Оберіть призначений варіант та увімкніть світильник.</li>
+    <li>Оберіть рівень E₁ та вигляд згори. Програма встановить координату y. Переміщуйте фотоелемент уздовж виділеної лінії за допомогою миші, повзунка або введення x.</li>
+    <li>Коли показ люксметра відрізнятиметься від заданого рівня не більше ніж на 2 лк, запишіть точку. Координата y автоматично зміниться для наступного вимірювання.</li>
+    <li>Виконайте по п’ять вимірювань для кожної ізолюкси. Після завершення першої серії програма перейде до рівня E₂. Ділянка між ізолюксами відобразиться автоматично.</li>
+    <li>Оберіть точку Д на одній із побудованих ізолюкс. Увімкніть рулетку та запишіть відстань від світлового центра до точки Д.</li>
+  </ol></details>
+</section>
+<div class="experiment-grid">
+ <section class="panel work-panel">
+  <div class="work-heading"><h2>Віртуальний стенд</h2><span class="status-pill" id="lamp-state">Вимкнено</span></div>
+  <p class="muted">Світильник типу РКУ 01×250, координатний планшет і люксметр</p>
+  <div class="stand-toolbar">
+    <div class="view-buttons"><button class="control" data-view="overview" aria-pressed="true">3D-стенд</button><button class="control" data-view="top" aria-pressed="false">Згори</button><button class="control" data-view="side" aria-pressed="false">Збоку</button><button class="control" data-view="lamp" aria-pressed="false">Світильник</button></div>
+    <div class="layer-buttons"><label class="check-label"><input type="checkbox" id="show-guides" checked>Розміри</label>
+    <label class="check-label"><input type="checkbox" id="show-band" disabled>Ділянка між ізолюксами</label>
+    <label class="check-label"><input type="checkbox" id="show-tape" disabled>Рулетка</label><label class="check-label"><input type="checkbox" id="show-map" disabled>Карта освітленості</label></div>
+  </div>
+  <div id="stand"></div>
+  <div class="camera-tools"><div class="view-buttons"><button class="control" id="zoom-in" aria-label="Збільшити">+</button><button class="control" id="zoom-out" aria-label="Зменшити">−</button></div><button class="control" id="reset-camera">Початковий ракурс</button></div>
+  <p class="muted stand-help">Ліва кнопка миші – обертання; права або Shift + ліва – зміщення ракурсу. Згори переміщуйте фотоелемент уздовж виділеної лінії.</p>
+  <div class="curve-legend"><span><i class="ink-one"></i><b id="legend-one">E₁</b></span><span><i class="ink-two"></i><b id="legend-two">E₂</b></span></div>
+ </section>
+ <section class="panel work-panel">
+  <h2>Керування дослідом</h2>
+  <label class="power-control"><input type="checkbox" id="power">Увімкнути світильник</label>
+  <div class="point-control"><label for="level">Заданий рівень освітленості</label><select id="level"></select></div>
+  <form id="position-form" class="coordinate-form">
+   <div class="coordinate-fields"><label>Координата x, м<input id="x" type="number" min="0" step="any" required></label><label>Координата y, м<input id="y" type="number" min="0" step="any" readonly></label></div>
+   <button class="control" type="submit">Перемістити фотоелемент</button>
+  </form>
+  <div class="x-slider-row"><label for="x-slider">Переміщення вздовж x</label><input id="x-slider" type="range" min="0" step="0.001" value="0"></div>
+  <div class="y-shortcuts"><span class="muted">Лінії пошуку y, м</span><div id="y-options" class="view-buttons"></div></div>
+  <p id="search-step" class="search-step"></p>
+  <div class="meter-display"><p>Люксметр</p><div class="meter-value"><output id="reading">–</output><span>лк</span></div><div id="target-info" class="meter-target"></div></div>
+  <button class="button full-button" id="mark" disabled>Записати точку ізолюкси</button>
+  <button class="control full-button" id="next-required" type="button">Наступна незаповнена точка</button>
+  <p id="status" class="measurement-status" role="status" aria-live="polite"></p>
+ </section>
+</div>
+<section class="panel work-panel">
+ <div class="work-heading"><h2>Результати вимірювань</h2></div>
+ <div class="journal-grid">
+  <div><div class="work-heading"><h3 id="series-one-title">Ізолюкса E₁</h3><span class="status-pill" id="count-one">0 точок</span></div><div class="table-scroll"><table class="journal-table"><thead><tr><th>№</th><th>x, м</th><th>y, м</th><th>E′, лк</th><th><span class="sr-only">Видалити точку</span></th></tr></thead><tbody id="journal-one"></tbody></table></div></div>
+  <div><div class="work-heading"><h3 id="series-two-title">Ізолюкса E₂</h3><span class="status-pill" id="count-two">0 точок</span></div><div class="table-scroll"><table class="journal-table"><thead><tr><th>№</th><th>x, м</th><th>y, м</th><th>E′, лк</th><th><span class="sr-only">Видалити точку</span></th></tr></thead><tbody id="journal-two"></tbody></table></div></div>
+ </div>
+ <div class="journal-actions"><button id="clear" class="control" disabled>Очистити таблиці</button><button id="export-csv" class="button" disabled>Завантажити CSV</button></div>
+</section>
+<section class="panel work-panel">
+ <h2>Визначення відстані до точки Д</h2>
+ <p class="muted">Оберіть точку Д на одній із побудованих ізолюкс та визначте відстань CД за допомогою віртуальної рулетки.</p>
+ <p id="completion-help" class="completion-help" role="status"></p>
+ <div class="tape-grid">
+  <div class="point-control"><label for="point-d">Точка Д на ізолюксі</label><select id="point-d" disabled><option value="">Оберіть точку</option></select></div>
+  <div class="tape-reading"><span>Відлік рулетки</span><strong id="distance">– м</strong></div>
+  <div class="tape-reading"><span>Записана відстань R</span><strong id="saved-distance">– м</strong></div>
+ </div>
+ <div class="tape-actions"><button id="read-tape" class="control" disabled>Увімкнути рулетку</button><button id="record-tape" class="button" disabled>Записати відстань</button><button id="go-stand" class="control">До стенда</button><button id="go-calc" class="button" hidden>До розрахунку</button></div>
+ <p id="tape-status" class="muted" role="status"></p>
+</section>

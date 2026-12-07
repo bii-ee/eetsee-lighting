@@ -1,0 +1,31 @@
+<section class="panel work-panel">
+  <div class="work-heading"><h2>3. Аналіз результатів</h2><span class="status-pill" id="analysis-variant"></span></div>
+  <p>Порівняйте розподіл освітленості за результатами вимірювань та графоаналітичного розрахунку для п’яти дослідних точок.</p>
+  <dl class="parameter-grid analysis-metrics" id="analysis-metrics"></dl>
+</section>
+<section class="panel work-panel">
+  <h2>Залежність освітленості від відстані OA</h2>
+  <div class="analysis-chart-controls"><div class="analysis-legend" id="analysis-legend"></div><label for="analysis-select">Дослідна точка <select id="analysis-select" class="control"></select></label></div>
+  <div class="analysis-chart-layout">
+    <figure class="analysis-figure"><svg id="analysis-chart" viewBox="0 0 850 350" role="img" aria-label="Залежність освітленості від відстані OA"></svg><figcaption>Залежності E′ = f(OA) та E = f(OA)</figcaption></figure>
+    <div class="analysis-point"><h3>Вибрана точка</h3><dl id="analysis-point"></dl></div>
+  </div>
+  <p class="muted analysis-explain">Показ E′ відповідає початковій освітленості, а розрахунок E враховує коефіцієнт запасу k = 1,5. Порівнюйте E′/k та E. Обидві залежності отримано за спільною навчальною фотометричною моделлю.</p>
+</section>
+<section class="panel work-panel">
+  <h2>Зведені результати</h2>
+  <div class="table-scroll"><table class="analysis-table" id="analysis-table"><thead><tr><th scope="col">Точка</th><th scope="col">OA, м</th><th scope="col">α, °</th><th scope="col">β, °</th><th scope="col">I<sub>β</sub>, кд</th><th scope="col">E′, лк</th><th scope="col">E, лк</th><th scope="col">E′/k, лк</th><th scope="col">|E′/k − E|, лк</th></tr></thead><tbody></tbody></table></div>
+</section>
+<section class="panel work-panel">
+  <h2>Висновок</h2>
+  <ol class="analysis-prompts"><li>Охарактеризуйте вплив оптичної системи прожектора та положення дослідної точки на розподіл освітленості.</li><li>Порівняйте виміряні й розраховані значення та поясніть роль коефіцієнта запасу.</li></ol>
+  <label for="analysis-conclusion" class="analysis-label">Ваш висновок</label><textarea id="analysis-conclusion" rows="5" maxlength="3000" placeholder="Сформулюйте висновок за отриманими результатами"></textarea>
+  <p class="muted" id="analysis-save" role="alert" hidden></p>
+  <details class="analysis-questions"><summary>Контрольні питання для підготовки до захисту</summary><ol><li>Які основні методи визначення та розрахунку освітленості?</li><li>Які основні переваги та недоліки джерел світла?</li><li>Які основні конструктивні елементи прожекторів?</li><li>Як класифікуються прожектори?</li><li>Як класифікуються джерела світла в прожекторах?</li><li>Де застосовуються прожектори?</li><li>Які основні світлотехнічні характеристики прожектора типу ML-15?</li></ol></details>
+</section>
+<section class="panel work-panel">
+  <h2>Формування протоколу</h2>
+  <div class="analysis-identity"><label>ПІБ студента<input id="analysis-name" maxlength="150" autocomplete="name"></label><label>Група<input id="analysis-group" maxlength="50" autocomplete="off"></label></div>
+  <div class="analysis-actions"><button class="control" id="analysis-back" type="button">До розрахунку</button><button class="control" id="analysis-csv" type="button">Завантажити CSV</button><button class="button" id="analysis-print" type="button">Зберегти протокол / PDF</button></div>
+  <p class="muted">У вікні друку виберіть «Зберегти як PDF», а не Microsoft Print to PDF.</p>
+</section>

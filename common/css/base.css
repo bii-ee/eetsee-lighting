@@ -1,0 +1,27 @@
+/* Спільні базові стилі практикуму */
+:root {
+    color-scheme: light;
+    --color-page: #f4f7fb;
+    --color-surface: #ffffff;
+    --color-primary: #1d4ed8;
+    --color-primary-hover: #173fae;
+    --color-text: #1f2937;
+    --color-text-muted: #526174;
+    --color-border: #d9e1ea;
+    --color-accent-soft: #eaf1ff;
+    --font-primary: Arial, Helvetica, sans-serif;
+    --content-width: 1420px;
+    --radius-small: 8px;
+    --radius-medium: 14px;
+    --shadow-card: 0 8px 24px rgba(31, 41, 55, .06);
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-family: var(--font-primary); font-size: 18px; line-height: 1.6; color: var(--color-text); background: var(--color-page); }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { line-height: 1.3; color: var(--color-text); }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; }
+img { max-width: 100%; height: auto; }
+.page-container { width: min(calc(100% - 48px), var(--content-width)); margin-inline: auto; }
+:focus-visible { outline: 3px solid #93b4fa; outline-offset: 4px; }
+@media (max-width: 700px) { .page-container { width: calc(100% - 24px); } }

@@ -1,0 +1,45 @@
+[hidden]{display:none!important}
+.lab-page{padding-block:24px 40px}
+.back-link{display:inline-block;margin:0 0 14px;color:var(--color-primary);font-size:16px;font-weight:700;text-decoration:none}
+.back-link:hover{text-decoration:underline}
+.lab-header{padding:22px 32px}
+.lab-header h1{font-size:clamp(28px,3vw,38px);margin-bottom:8px}
+.lab-subtitle{font-size:clamp(19px,2vw,25px);font-weight:600;color:var(--color-text-muted);line-height:1.4}
+.stage-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-block:22px}
+.stage-tab{font:inherit;min-height:58px;padding:12px;background:#fff;border:1px solid var(--color-border);border-radius:10px;font-weight:700;color:var(--color-text);cursor:pointer}
+.stage-tab.active{background:var(--color-primary);border-color:var(--color-primary);color:#fff}
+.stage-tab:disabled{color:var(--color-text-muted);background:#e9eef4;cursor:default}
+.work-panel{padding:24px;margin-bottom:20px;min-width:0}
+.work-panel h2{font-size:24px;line-height:1.35;margin-bottom:10px}
+.work-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.work-heading h2{margin:0}
+.muted{font-size:16px;color:var(--color-text-muted);line-height:1.5}
+.control{font:inherit;font-size:16px;font-weight:600;border:1px solid #c9d4e2;color:var(--color-text);background:#fff;border-radius:8px;padding:9px 15px;min-height:44px;cursor:pointer}
+.control:hover:not(:disabled),.control[aria-pressed=true]{border-color:var(--color-primary);background:var(--color-accent-soft);color:var(--color-primary)}
+button:disabled{opacity:.6;cursor:not-allowed}
+.button{cursor:pointer}
+.button:disabled{background:#64748b;border-color:#64748b;color:#fff}
+input[type=checkbox],input[type=range],progress{accent-color:var(--color-primary)}
+.status-pill{display:inline-block;border-radius:999px;background:#edf1f6;color:#475569;padding:5px 12px;font-weight:700;font-size:15px;white-space:nowrap}
+.status-pill.on{background:#e3f5eb;color:#17603b}
+.table-scroll{overflow-x:auto}
+@media(max-width:700px){.work-panel{padding:16px}.stage-nav{gap:6px}.stage-tab{font-size:14px;padding:8px}.lab-header{padding:18px}}
+
+/* Спільне оформлення розділів та форм протоколів */
+@media screen {
+  .work-panel > details + details { margin-top: 12px; }
+  .variant-form select { min-height: 48px; }
+  .stage-tab { overflow-wrap: anywhere; }
+  #analysis :is(.analysis-identity,.a3-identity,.a4-profile) { grid-template-columns: minmax(0,2fr) minmax(0,1fr); gap: 16px; margin-top: 14px; }
+  #analysis :is(.analysis-identity,.a3-identity,.a4-profile) label { display: block; font-size: 17px; font-weight: 600; margin: 0; min-width: 0; }
+  #analysis :is(.analysis-identity,.a3-identity,.a4-profile) input { display: block; width: 100%; min-width: 0; min-height: 44px; padding: 10px 12px; margin-top: 5px; border: 1px solid #bdcbdc; border-radius: 8px; background: white; color: var(--color-text); font: inherit; font-weight: 400; }
+  #analysis :is(#analysis-conclusion,#a3-conclusion,#a4-conclusion) { display: block; width: 100%; min-height: 130px; padding: 10px 12px; border: 1px solid #bdcbdc; border-radius: 8px; font: inherit; font-weight: 400; resize: vertical; }
+  #analysis :is(.analysis-actions,.a3-actions,.calc-actions) { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+  #analysis :is(#analysis-back,#a3-back,#a4-back) { margin-right: auto; }
+  #analysis :is(.analysis-actions,.a3-actions,.calc-actions) .button { min-height: 48px; }
+  #analysis .calc-actions > div { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+}
+@media screen and (max-width: 700px) {
+  #analysis :is(.analysis-identity,.a3-identity,.a4-profile) { grid-template-columns: minmax(0,1fr); }
+  #analysis :is(#analysis-back,#a3-back,#a4-back) { margin-right: 0; }
+}

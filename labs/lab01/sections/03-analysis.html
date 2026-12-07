@@ -1,0 +1,32 @@
+<section class="panel work-panel">
+  <div class="work-heading"><h2>3. Аналіз результатів</h2><span class="status-pill" id="analysis-variant"></span></div>
+  <p>Порівняйте виміряну освітленість у точці А з результатами розрахунків для різних кутів нахилу світильника.</p>
+  <dl class="parameter-grid analysis-metrics" id="analysis-metrics"></dl>
+</section>
+<section class="panel work-panel">
+  <h2>Залежність освітленості від кута нахилу</h2>
+  <div class="analysis-chart-controls"><div class="analysis-legend" id="analysis-legend"></div><label for="analysis-angle">Кут α <select id="analysis-angle" class="control"></select></label></div>
+  <div class="analysis-chart-layout">
+    <figure class="analysis-figure"><svg id="analysis-chart" viewBox="0 0 850 350" role="img" aria-label="Графік залежності освітленості від кута нахилу"></svg><figcaption>Залежність E = f(α)</figcaption></figure>
+    <div class="analysis-point"><h3>Вибране положення</h3><dl id="analysis-point"></dl><p id="analysis-opposite" class="muted"></p></div>
+  </div>
+  <p class="muted analysis-explain">Люксметр вимірює освітленість горизонтальної площини. Розрахунок за додатком Б відповідає площині, паралельній світильнику. Розбіжність цих величин при нахилі не є похибкою вимірювання. Додатковий розрахунок для горизонтальної площини показано за наявності записаних результатів.</p>
+</section>
+<section class="panel work-panel">
+  <h2>Зведені результати</h2>
+  <div class="table-scroll"><table class="analysis-table" id="analysis-table"><thead><tr><th scope="col" rowspan="2">|α|, °</th><th scope="colgroup" colspan="2">Виміряно, лк</th><th scope="colgroup" colspan="2">За додатком Б, лк</th><th scope="colgroup" colspan="2">E<sub>гор</sub>, лк (дод.)</th></tr><tr><th>+α</th><th>−α</th><th>+α</th><th>−α</th><th>+α</th><th>−α</th></tr></thead><tbody></tbody></table></div>
+  <p class="muted analysis-explain">При 0° значення спільне для обох напрямків.</p>
+</section>
+<section class="panel work-panel">
+  <h2>Висновок</h2>
+  <ol class="analysis-prompts"><li>Опишіть, як змінюється освітленість залежно від кута нахилу.</li><li>Порівняйте покази для протилежних напрямків повороту та поясніть розбіжності між вимірюваннями й розрахунками.</li></ol>
+  <label for="analysis-conclusion" class="analysis-label">Ваш висновок</label><textarea id="analysis-conclusion" rows="5" maxlength="3000" placeholder="Сформулюйте висновок за отриманими результатами"></textarea>
+  <p class="muted" id="analysis-save" role="alert" hidden></p>
+  <details class="analysis-questions"><summary>Контрольні питання для підготовки до захисту</summary><ol><li>Які світильники належать до випромінювачів, що мають назву «поверхня, що світиться»?</li><li>Які лампи застосовуються в цій лабораторній роботі? Які можуть використовуватися?</li><li>Який принцип роботи люмінесцентних ламп низького тиску?</li><li>Який принцип роботи світлодіодних ламп?</li><li>Як відбувається процес запалювання люмінесцентних та світлодіодних ламп?</li><li>Які переваги та недоліки вищезазначених джерел світла?</li><li>Яким чином здійснюється вимірювання люксметром?</li><li>Які схеми розміщення поверхонь, що світяться, ви знаєте?</li><li>Що таке та з якою метою використовуються номограми для розрахунку освітленості?</li><li>Які характеристики джерела світла необхідно знати для розрахунку освітленості в заданій точці?</li></ol></details>
+</section>
+<section class="panel work-panel">
+  <h2>Формування протоколу</h2>
+  <div class="analysis-identity"><label>ПІБ студента<input id="analysis-name" maxlength="150" autocomplete="name"></label><label>Група<input id="analysis-group" maxlength="50" autocomplete="off"></label></div>
+  <div class="analysis-actions"><button class="control" id="analysis-back" type="button">До розрахунку</button><button class="control" id="analysis-csv" type="button">Завантажити CSV</button><button class="button" id="analysis-print" type="button">Зберегти протокол / PDF</button></div>
+  <p class="muted">У вікні друку виберіть «Зберегти як PDF», а не Microsoft Print to PDF.</p>
+</section>

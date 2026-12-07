@@ -1,0 +1,27 @@
+<section class="panel work-panel intro-panel">
+<h2>1. Дослідження освітленості</h2>
+<p><strong>Мета роботи:</strong> дослідити розподіл освітленості, створеної світловим приладом прожекторного класу, та отримати експериментальні дані для графоаналітичного розрахунку.</p>
+<form id="variant-form" class="variant-form"><label for="variant-number">Номер варіанта</label><select id="variant-number" required></select><button class="button" type="submit">Застосувати</button><span id="variant-status" role="status"></span></form>
+<dl class="parameter-grid" id="parameters"></dl>
+<details class="instructions"><summary>Порядок виконання досліду</summary><ol><li>Оберіть призначений варіант. Висоту H та координати п'яти дослідних точок задано варіантом.</li><li>Увімкніть прожектор. Виберіть точку A₁ на планшеті, у списку або в таблиці 2.2.</li><li>Перевірте положення фотоелемента, натисніть «Зняти показ» та «Записати показ».</li><li>Повторіть вимірювання в точках A₂–A₅. Заповніть таблицю 2.2.</li></ol></details>
+</section>
+<div class="experiment-grid">
+<section class="panel work-panel stand-panel">
+<div class="work-heading"><h2>Віртуальний стенд</h2><span class="status-pill" id="lamp-state">Вимкнено</span></div>
+<p class="muted">Прожектор ML-15-10W, координатний планшет і люксметр</p>
+<div class="stand-toolbar"><div class="view-buttons" role="group" aria-label="Ракурс стенда"><button class="control" data-view="overview" aria-pressed="true" type="button">3D-стенд</button><button class="control" data-view="board" aria-pressed="false" type="button">Планшет</button><button class="control" data-view="fixture" aria-pressed="false" type="button">Прожектор</button></div><label class="check-label"><input type="checkbox" id="show-field" checked> Карта освітленості</label><label class="check-label"><input type="checkbox" id="show-guides" checked> Розміри</label><label class="check-label"><input type="checkbox" id="show-points" checked> Дослідні точки</label></div>
+<div id="stand"></div>
+<div class="camera-tools"><div class="view-buttons"><button class="control" id="zoom-in" type="button" aria-label="Наблизити">+</button><button class="control" id="zoom-out" type="button" aria-label="Віддалити">−</button></div><button class="control" id="reset-camera" type="button">Початковий ракурс</button></div>
+<p class="muted stand-help">Перетягуйте фон для зміни ракурсу, фотоелемент для переміщення. Натисніть на позначену точку для її вибору.</p>
+<div id="field-legend" class="field-legend" hidden><p>Показ люксметра на планшеті, лк</p><div class="field-gradient"></div><div class="field-ticks"><span>0</span><span id="legend-mid"></span><span id="legend-max"></span></div><p class="field-missing" id="missing-key" hidden><i></i>Поза областю номограми: освітленість не визначено</p></div>
+<div id="geometry-readout" class="geometry-readout"></div>
+</section>
+<section class="panel work-panel meter-panel"><h2>Керування дослідом</h2>
+<label class="power-control"><input id="power" type="checkbox"> Увімкнути прожектор</label>
+<div class="point-control"><label for="point">Дослідна точка</label><select id="point"></select></div>
+<form id="position-form" class="coordinate-form"><div class="coordinate-fields"><label for="x">Координата x, м<input id="x" type="number" min="0" step="any" required></label><label for="y">Координата y, м<input id="y" type="number" min="0" step="any" required></label></div><button class="control" type="submit">Перемістити за координатами</button></form>
+<div class="meter-display"><p id="meter-title">Люксметр</p><div class="meter-value"><output id="reading" aria-live="polite">–</output><span>лк</span></div></div>
+<div class="meter-actions"><button class="button" id="measure" disabled type="button">Зняти показ</button><button class="button" id="record" disabled type="button">Записати показ</button></div><button class="control next-angle" id="next-position" type="button">Наступна незаповнена точка</button>
+<p id="status" role="status" class="measurement-status">Увімкніть прожектор для початку досліду.</p>
+</section></div>
+<section class="panel work-panel journal-panel"><div class="work-heading"><h2>Таблиця 2.2. Результати вимірювань</h2><span id="journal-count" class="status-pill">0 із 5</span></div><p class="muted">Натисніть номер точки, щоб установити фотоелемент у відповідне положення.</p><p id="measurement-update" class="muted" role="status" hidden>Модель освітленості оновлено. Повторіть вимірювання у п’яти точках цього варіанта.</p><div class="table-scroll"><table class="journal-table"><thead><tr><th scope="col">Точка</th><th scope="col">x, м</th><th scope="col">y, м</th><th scope="col">H, м</th><th scope="col">Показ E′, лк</th></tr></thead><tbody id="journal"></tbody></table></div><div class="journal-actions"><button class="control" id="clear" type="button">Очистити таблицю</button><button class="button" id="export-csv" type="button" disabled>Завантажити CSV</button></div></section>

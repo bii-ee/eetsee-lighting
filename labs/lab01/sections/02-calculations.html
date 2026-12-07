@@ -1,0 +1,46 @@
+<section class="panel work-panel">
+  <div class="work-heading"><h2>2. Розрахунок освітленості</h2><span class="status-pill" id="calc-variant"></span></div>
+  <p>Визначте освітленість методом допоміжних прямокутників за додатком Б. Для кожного кута нахилу зчитайте коефіцієнти за номограмою, обчисліть освітленість та запишіть результат.</p>
+  <dl class="parameter-grid calc-source" id="calc-source"></dl>
+</section>
+<section class="panel work-panel">
+  <h2>Геометрична побудова допоміжних прямокутників</h2>
+  <div class="calc-angle-controls">
+  <div class="calc-anglebar"><label for="calc-angle">Кут нахилу α</label><select id="calc-angle"></select><button class="control" id="calc-next" type="button">Наступний нерозрахований кут</button><span class="muted" id="calc-measured"></span></div>
+    <div class="calc-slider"><label for="calc-angle-range">Кут нахилу світної поверхні <output id="calc-angle-value" for="calc-angle-range">0°</output></label><input id="calc-angle-range" type="range" min="-80" max="80" step="10" value="0"><div class="calc-slider-ticks" aria-hidden="true"><span>−80°</span><span>−40°</span><span>0°</span><span>+40°</span><span>+80°</span></div></div>
+  </div>
+  <div class="calc-grid">
+    <div><svg id="construction" class="calc-construction" role="img" aria-label="Геометрична побудова допоміжних прямокутників"></svg><div class="calc-key"><span><i class="large-key"></i> Великий прямокутник</span><span><i class="small-key"></i> <span id="small-key-label">Малий прямокутник</span></span></div></div>
+    <div><p id="calc-case" class="calc-note"></p><table class="calc-geometry"><thead><tr><th>Величина</th><th>Формула</th><th>Значення</th></tr></thead><tbody id="calc-geometry"></tbody></table></div>
+  </div>
+</section>
+<section class="panel work-panel" id="coefficient-plots">
+  <h2>Номограми коефіцієнта освітленості</h2>
+  <p class="muted">Оберіть прямокутник, натисніть на відповідну синю точку номограми та підтвердьте кнопкою «Зчитати». Повторіть для другого прямокутника. Осі p₁ і p₂ мають логарифмічний масштаб.</p>
+  <div class="iso-modes" role="group" aria-label="Вибір номограми"><button class="control" aria-pressed="true" data-iso-mode="parallel" type="button">Паралельні площини (рис. 1.5)</button><button class="control" aria-pressed="false" data-iso-mode="perpendicular" type="button">Перпендикулярні площини (рис. 1.6)</button></div>
+  <div class="iso-layout">
+    <div class="iso-plot-column">
+      <div class="iso-toolbar" role="group" aria-label="Масштаб"><button class="control" id="iso-zoom-in" type="button" aria-label="Збільшити">+</button><button class="control" id="iso-zoom-out" type="button" aria-label="Зменшити">−</button><button class="control" id="iso-fit" type="button">Показати точки</button><button class="control" id="iso-reset" type="button">Початковий масштаб</button></div>
+      <figure class="iso-figure"><svg id="iso-plot" class="iso-plot" role="img" tabindex="0" aria-labelledby="iso-caption" aria-describedby="iso-help"></svg><p id="iso-glance" aria-hidden="true" class="iso-glance"></p><figcaption id="iso-caption"></figcaption></figure>
+      <p class="muted" id="iso-help">Натисніть на активну синю точку для фіксації q. Для перенесення натисніть «Зчитати». Перетягуйте графік для зміни області.</p>
+    </div>
+    <div class="iso-sidebar">
+      <section><div class="work-heading"><h3>Розрахункові точки</h3><span class="status-pill" id="iso-angle"></span></div><p class="muted" id="iso-axes-note"></p>
+      <div id="iso-parts"><button class="control iso-part" data-iso-part="0" aria-pressed="true" type="button"><span class="iso-part-symbol">1</span><span><strong></strong><span class="iso-part-role"></span><small></small><span class="iso-part-value"></span></span></button><button class="control iso-part" data-iso-part="1" aria-pressed="false" type="button"><span class="iso-part-symbol">2</span><span><strong></strong><span class="iso-part-role"></span><small></small><span class="iso-part-value"></span></span></button></div><p class="muted" id="iso-lab-note" hidden></p></section>
+      <section><h3>Зчитування коефіцієнта q</h3><form id="iso-point-form"><label>p₁<input name="p1" readonly></label><label>p₂<input name="p2" readonly></label><button class="button" id="iso-confirm-point" type="submit" disabled>Зчитати</button></form><button class="control" id="iso-boundary-point" type="button" hidden>Зафіксувати граничну точку</button><p class="muted" id="iso-point-message" role="status"></p><div id="iso-pin-location" hidden><p class="muted" id="iso-pin-location-note"></p><button class="control" id="iso-find-pin" type="button">Показати точку</button></div><div class="iso-readout"><p class="muted" id="iso-readout-label"></p><dl class="iso-readout-values" id="iso-readout-values" hidden><div><dt>p₁</dt><dd id="iso-read-p1"></dd></div><div><dt>p₂</dt><dd id="iso-read-p2"></dd></div><div><dt>q, %</dt><dd id="iso-read-q"></dd></div></dl></div><button class="button iso-jump" id="iso-to-calculation" type="button" disabled>До розрахунку</button></section>
+    </div>
+  </div>
+</section>
+<section class="panel work-panel">
+  <div class="work-heading"><h2>Розрахунок освітленості методом допоміжних прямокутників</h2><span class="status-pill" id="calc-q-status" aria-live="polite"></span></div>
+  <p class="muted">Коефіцієнти q переносяться після підтвердження зчитування на номограмі паралельних площин. Обчисліть освітленість за наведеною формулою та введіть результат.</p>
+  <div class="calc-formula"><div id="calc-formula"></div><div class="calc-formula-values" id="calc-substitution"></div></div>
+  <form id="calc-form" novalidate><div class="calc-input-grid"><label><span class="calc-field-symbol">Великий прямокутник: <i>q</i><sub>вел</sub>, %</span><input id="q-large" readonly placeholder="Зчитайте за номограмою"></label><label><span class="calc-field-symbol" id="calc-small-input-label">Малий прямокутник: <i>q</i><sub>мал</sub>, %</span><input id="q-small" readonly placeholder="Зчитайте за номограмою"></label><label><span class="calc-field-symbol">Освітленість: <i>E</i><sub>∥</sub>, лк</span><input id="e-parallel" inputmode="decimal" autocomplete="off" placeholder="Введіть освітленість"></label></div><div class="calc-actions"><button class="button" type="submit">Перевірити і записати</button><button class="control" type="button" id="calc-next-bottom">Наступний нерозрахований кут</button><span id="calc-feedback" role="status"></span></div></form>
+  <details class="calc-extra"><summary>Додатковий розрахунок для горизонтальної робочої площини</summary><p>Освітленість E∥ стосується допоміжної площини, паралельної світильнику. Для порівняння з горизонтальним фотоелементом врахуйте проєкцію та поправку за номограмою перпендикулярних площин.</p><div class="calc-formula"><div>E<sub>гор</sub> = E<sub>∥</sub> cos |α| + (M / 100) sin |α| (q<sub>⊥ вел</sub> − q<sub>⊥ мал</sub>)</div><div class="calc-formula-values" id="horizontal-substitution"></div></div><button class="control" type="button" id="show-perp">Відкрити номограму перпендикулярних площин</button><form id="horizontal-form" novalidate><div class="calc-input-grid"><label><span class="calc-field-symbol">q<sub>⊥ вел</sub>, %</span><input id="qp-large" readonly placeholder="Зчитайте за номограмою"></label><label><span class="calc-field-symbol">q<sub>⊥ мал</sub>, %</span><input id="qp-small" readonly placeholder="Зчитайте за номограмою"></label><label><span class="calc-field-symbol">E<sub>гор</sub>, лк</span><input id="e-horizontal" inputmode="decimal" autocomplete="off" placeholder="Введіть освітленість"></label></div><div class="calc-actions"><button class="button" type="submit">Перевірити і записати</button><span id="horizontal-feedback" role="status"></span></div></form></details>
+</section>
+<section class="panel work-panel">
+  <div class="work-heading"><h2>Результати розрахунків</h2><span class="status-pill" id="calc-count"></span></div>
+  <p class="muted">Натисніть на кут, щоб перейти до відповідного розрахунку.</p>
+  <div class="table-scroll"><table class="calc-results"><thead><tr><th>α, °</th><th>Виміряно, лк</th><th>q<sub>вел</sub>, %</th><th>q<sub>мал</sub>, %</th><th>E<sub>∥</sub>, лк</th><th>E<sub>гор</sub>, лк (дод.)</th></tr></thead><tbody id="calc-results"></tbody></table></div>
+  <div class="calc-actions"><button class="control" id="calc-clear" type="button">Очистити розрахунки</button><button class="button" id="calc-export" type="button">Завантажити CSV</button></div>
+</section>

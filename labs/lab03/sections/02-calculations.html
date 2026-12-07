@@ -1,0 +1,78 @@
+<div class="panel work-panel">
+ <div class="work-heading"><h2>2. Розрахунок світлотехнічних характеристик</h2><span class="status-pill" id="c3-variant"></span></div>
+ <p class="c3-intro">За побудованими ізолюксами та вибраною точкою Д визначте силу світла, яскравість лампи, світловий потік і тілесний кут.</p>
+ <dl class="parameter-grid" id="c3-params"></dl>
+ <details class="instructions"><summary>Порядок виконання розрахунку</summary><ol><li>Проаналізуйте план планшета та геометрію променя від світлового центра С до точки Д.</li><li>Визначте відстань R за геометричними параметрами і порівняйте її з відліком рулетки.</li><li>За площею між ізолюксами та геометричними параметрами розрахуйте світлотехнічні характеристики.</li><li>Введіть результати та натисніть «Перевірити і записати».</li></ol></details>
+ <div id="c3-missing" class="c3-notice" hidden><p id="c3-missing-text"></p><button type="button" class="control" id="c3-to-experiment">До досліду</button></div>
+</div>
+<div class="panel work-panel">
+ <h2>Ізолюкси на координатному планшеті</h2>
+ <div class="c3-split"><div><div id="c3-board" class="c3-graphic"></div><div class="curve-legend"><span><i class="ink-one"></i><b id="c3-level1"></b></span><span><i class="ink-two"></i><b id="c3-level2"></b></span><span id="c3-area-legend" hidden><i class="c3-area-ink"></i>Ділянка S</span></div></div>
+ <div class="c3-side"><h3>Площа між ізолюксами</h3><dl class="c3-facts" id="c3-area"></dl><p class="muted c3-caption">Площу між ізолюксами визначають інтегруванням відстані між побудованими кривими вздовж ширини планшета.</p><div class="c3-area-formula" id="c3-area-formula"></div></div></div>
+</div>
+<div class="panel work-panel" id="c3-geometry-panel" hidden>
+ <h2>Геометрія світлового променя СД</h2>
+ <div class="c3-split"><div><div id="c3-geometry" class="c3-graphic"></div><p class="muted c3-caption">Ліворуч – вертикальний переріз через точки С, О та Д; праворуч – кут між променем СД і нормаллю до осі лампи.</p></div><div class="table-scroll"><table class="journal-table c3-table"><thead><tr><th>Величина</th><th>Формула</th><th>Значення</th></tr></thead><tbody id="c3-geometry-table"></tbody></table></div></div>
+ <div class="c3-geometry-key"><h3>Позначення на схемах</h3><dl class="c3-glossary"><div><dt>С</dt><dd>світловий центр лампи</dd></div><div><dt>Д</dt><dd>вибрана точка на ізолюксі</dd></div><div><dt>О</dt><dd>вертикальна проєкція С на площину планшета</dd></div><div><dt>R = СД</dt><dd>відстань від світлового центра до точки Д</dd></div><div><dt>ОД</dt><dd>горизонтальна відстань від О до Д</dd></div><div><dt>Z</dt><dd>висота світлового центра над планшетом</dd></div><div><dt>n</dt><dd>нормаль до осі лампи</dd></div><div><dt>α</dt><dd>кут між променем і нормаллю до планшета</dd></div><div><dt>β</dt><dd>кут між променем і нормаллю до осі лампи</dd></div></dl></div>
+</div>
+<div class="panel work-panel" id="c3-form-panel" hidden>
+ <h2>Розрахунок світлотехнічних величин</h2>
+ <p class="muted">Для точки Д використовуйте заданий рівень освітленості відповідної ізолюкси, а не показ люксметра. Розрахунки виконуйте послідовно.</p>
+ <details class="instructions c3-symbols"><summary>Позначення світлотехнічних величин</summary><dl class="c3-glossary"><div><dt>E₁, E₂</dt><dd>задані рівні освітленості ізолюкс</dd></div><div><dt>E</dt><dd>заданий рівень освітленості в точці Д</dd></div><div><dt>E′</dt><dd>показ люксметра</dd></div><div><dt>S</dt><dd>площа між ізолюксами</dd></div><div><dt>S<sub>л</sub></dt><dd>площа проєкції колби лампи</dd></div><div><dt>I<sub>β</sub></dt><dd>сила світла в напрямку точки Д</dd></div><div><dt>L<sub>β</sub></dt><dd>наближена яскравість лампи в цьому напрямку</dd></div><div><dt>Φ</dt><dd>світловий потік на досліджену ділянку</dd></div><div><dt>ω</dt><dd>тілесний кут (стерадіан, ср)</dd></div></dl></details>
+ <form id="c3-form" novalidate>
+ <div class="table-scroll c3-form-scroll"><table class="journal-table c3-table c3-form-table"><thead><tr><th scope="col">Величина</th><th scope="col">Формула та підстановка</th><th scope="col">Результат</th></tr></thead><tbody>
+ <tr><td><label for="c3-r">Відстань R, м</label><p class="muted" id="c3-tape"></p></td><td><div class="c3-eq" id="c3-r-eq"></div><div class="c3-sub" id="c3-r-sub"></div></td><td><input id="c3-r" inputmode="decimal" autocomplete="off" placeholder="Результат"></td></tr>
+ <tr><td><label for="c3-i">Сила світла I<sub>β</sub>, кд</label></td><td><div class="c3-eq" id="c3-i-eq"></div><div class="c3-sub" id="c3-i-sub"></div></td><td><input id="c3-i" inputmode="decimal" autocomplete="off" placeholder="Результат"></td></tr>
+ <tr><td><label for="c3-l">Яскравість L<sub>β</sub>, кд/м²</label></td><td><div class="c3-eq" id="c3-l-eq"></div><div class="c3-sub" id="c3-l-sub"></div></td><td><input id="c3-l" inputmode="decimal" autocomplete="off" placeholder="Результат"></td></tr>
+ <tr><td><label for="c3-f">Світловий потік Φ, лм</label></td><td><div class="c3-eq" id="c3-f-eq"></div><div class="c3-sub" id="c3-f-sub"></div></td><td><input id="c3-f" inputmode="decimal" autocomplete="off" placeholder="Результат"></td></tr>
+ <tr><td><label for="c3-o">Тілесний кут ω, ср</label></td><td><div class="c3-eq" id="c3-o-eq"></div><div class="c3-sub" id="c3-o-sub"></div></td><td><input id="c3-o" inputmode="decimal" autocomplete="off" placeholder="Результат"></td></tr>
+ </tbody></table></div>
+ <p class="muted c3-caption">Рекомендована точність: R та ω – чотири знаки після коми; I, L та Φ – два знаки. Проміжні значення не округлюйте завчасно.</p>
+ <div class="c3-actions"><button type="submit" class="button" id="c3-save" disabled>Перевірити і записати</button><span id="c3-feedback" role="status"></span></div>
+ </form>
+ <details class="instructions"><summary>Особливості розрахунків</summary>
+ <div class="c3-explanation">
+  <div class="c3-explanation-copy">
+   <div><h3>Яскравість лампи</h3><p>Визначають наближено, вважаючи яскравість видимої поверхні колби рівномірною.</p></div>
+   <div><h3>Світловий потік</h3><p>Потік на ділянку <i>S</i> оцінюють за її площею та середнім арифметичним рівнів освітленості двох ізолюкс.</p></div>
+   <div><h3>Тілесний кут</h3><p>Тілесний кут <i>ω</i> характеризує частину простору, яку охоплюють промені від світлового центра С до всієї ділянки <i>S</i>. На відміну від плоского кута, він є просторовою величиною; одиниця вимірювання – стерадіан (ср). Його оцінюють за припущенням, що сила світла в напрямку точки Д стала для всієї ділянки.</p></div>
+  </div>
+  <figure class="c3-solid">
+   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" role="img" aria-labelledby="c3-solid-title c3-solid-desc">
+    <title id="c3-solid-title">Тілесний кут ділянки між ізолюксами</title>
+    <desc id="c3-solid-desc">Промені від світлового центра С охоплюють всю ділянку S між ізолюксами E₁ та E₂. Окремий промінь СД має довжину R. Схема не в масштабі.</desc>
+    <polygon points="35,172 345,126 447,221 137,267" fill="#f0f4f8" stroke="#a5b4c3" stroke-width="1.2"/>
+    <g stroke="#d0dbe6" stroke-width=".9" fill="none"><path d="M97 162.8L199 257.8 M159 153.6L261 248.6 M221 144.4L323 239.4 M283 135.2L385 230.2 M60.5 195.75L370.5 149.75 M86 219.5L396 173.5 M111.5 243.25L421.5 197.25"/></g>
+    <path d="M200 147 Q279 185 302 242 L392 229 Q360 173 290 134Z" fill="#b8d4bd" stroke="#81a88b" stroke-width="1.2"/>
+    <path d="M140 28L200 147L290 134Z" fill="#eab308" fill-opacity=".12"/>
+    <path d="M140 28L290 134 Q360 173 392 229Z" fill="#eab308" fill-opacity=".10"/>
+    <path d="M140 28L200 147 Q279 185 302 242Z" fill="#eab308" fill-opacity=".14"/>
+    <path d="M140 28L302 242L392 229Z" fill="#eab308" fill-opacity=".16"/>
+    <g stroke="#ac9052" stroke-width="1.4" stroke-dasharray="5 4" fill="none"><path d="M140 28L200 147 M140 28L290 134 M140 28L302 242 M140 28L392 229"/></g>
+    <path d="M200 147Q279 185 302 242" fill="none" stroke="#087f87" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M290 134Q360 173 392 229" fill="none" stroke="#b66d10" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M140 28L350.5 177.25" stroke="#b66d10" stroke-width="2.4" fill="none"/>
+    <circle cx="140" cy="28" r="5.5" fill="#334155" stroke="#fff" stroke-width="1.5"/>
+    <circle cx="350.5" cy="177.25" r="5.5" fill="#2563eb" stroke="#fff" stroke-width="1.5"/>
+    <g font-size="15" fill="#334155" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">
+     <text x="153" y="23" font-weight="600">С</text>
+     <text x="255" y="91" font-style="italic" fill="#96600e">R</text>
+     <text x="363" y="173" font-weight="600" fill="#1d4ed8">Д</text>
+     <text x="187" y="141" text-anchor="end" font-weight="600" fill="#087f87">E₂</text>
+     <text x="310" y="130" font-weight="600" fill="#b66d10">E₁</text>
+     <text x="307" y="205" font-size="19" font-weight="600" font-style="italic" stroke="none" fill="#284638">S</text>
+    </g>
+    <path d="M111 88H144L199 104" fill="none" stroke="#8a6c2e" stroke-width="1.2" stroke-linecap="round"/>
+    <circle cx="199" cy="104" r="2.8" fill="#8a6c2e"/>
+    <g fill="#795c22" font-size="14"><text x="20" y="76" font-size="21" font-style="italic">ω</text><text x="20" y="94">Тілесний кут</text></g>
+   </svg>
+   <figcaption>Пучок променів від С до ділянки <i>S</i> між ізолюксами. Синя точка Д – вибрана точка досліду. Схема не в масштабі.</figcaption>
+  </figure>
+ </div>
+ </details>
+</div>
+<div class="panel work-panel" id="c3-results-panel" hidden>
+ <h2>Результати розрахунків</h2>
+ <div class="table-scroll"><table class="journal-table c3-table"><thead><tr><th>Величина</th><th>Позначення</th><th>Одиниця</th><th>Значення</th></tr></thead><tbody id="c3-results"></tbody></table></div>
+ <div class="journal-actions"><button type="button" class="control" id="c3-clear" disabled>Очистити розрахунки</button><div class="c3-result-actions"><button type="button" class="control" id="c3-csv" disabled>Завантажити CSV</button><button type="button" class="button" id="c3-to-analysis" hidden>До аналізу і протоколу</button></div></div>
+</div>

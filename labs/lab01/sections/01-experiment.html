@@ -1,0 +1,55 @@
+<section class="panel work-panel intro-panel">
+  <h2>1. Дослідження освітленості</h2>
+  <p><strong>Мета роботи:</strong> дослідити залежність освітленості в точці А від кута нахилу світної поверхні та отримати експериментальні дані для подальших розрахунків.</p>
+  <form id="variant-form" class="variant-form">
+    <label for="variant-number">Номер варіанта</label>
+    <select id="variant-number" required></select>
+    <button class="button" type="submit">Застосувати</button>
+    <span id="variant-status" role="status"></span>
+  </form>
+  <dl class="parameter-grid" id="parameters"></dl>
+  <details class="instructions"><summary>Порядок виконання досліду</summary>
+    <ol><li>Оберіть призначений варіант. Фотоелемент люксметра розташований горизонтально у нерухомій точці А.</li><li>Увімкніть світильник та зніміть показ при α = 0°.</li><li>Змінюйте кут від +10° до +80°, а потім від −10° до −80° з кроком 10°. Для кожного положення зніміть і запишіть показ.</li><li>Заповніть таблицю 1.2 (17 положень; показ при 0° спільний для обох напрямків).</li></ol>
+  </details>
+</section>
+<div class="experiment-grid">
+  <section class="panel work-panel stand-panel">
+    <div class="work-heading"><h2>Віртуальний стенд</h2><span class="status-pill" id="lamp-state">Вимкнено</span></div>
+    <p class="muted">Поворотний растровий світильник і люксметр</p>
+    <div class="stand-toolbar">
+      <div class="view-buttons" role="group" aria-label="Вигляд стенда">
+        <button class="control" data-view="axon" aria-pressed="true" type="button">3D-стенд</button>
+        <button class="control" data-view="side" aria-pressed="false" type="button">Збоку</button>
+        <button class="control" data-view="top" aria-pressed="false" type="button">Згори</button>
+      </div>
+      <label class="check-label" id="field-toggle"><input type="checkbox" id="field-visible" checked> Карта освітленості</label>
+      <label class="check-label"><input type="checkbox" id="dimensions" checked> Розміри</label>
+    </div>
+    <div id="scene-container" class="scene-viewport">
+      <canvas id="scene3d" tabindex="0" aria-label="Тривимірний стенд. Стрілки обертають камеру, плюс і мінус змінюють масштаб."></canvas>
+      <svg id="scene-geometry-overlay" class="scene-geometry" aria-hidden="true" hidden></svg>
+      <span id="sensor-pin" class="sensor-pin" aria-hidden="true" hidden><svg class="sensor-leader" viewBox="0 0 42 32"><path d="M 10 8 L 38 28"/><path d="M 10 8 L 38 28"/><circle cx="38" cy="28" r="2.5"/></svg><span class="sensor-letter">А</span></span>
+    </div>
+    <svg id="stand" class="stand-svg" role="img" aria-label="Схема світильника і фотоелемента" hidden></svg>
+    <div class="camera-tools" id="camera-tools"><span class="muted">Перетягуйте стенд для зміни ракурсу.</span><button class="control" id="reset-camera" type="button">Початковий ракурс</button></div>
+    <div id="field-legend" class="field-legend" hidden><p>Освітленість робочої площини, лк</p><div class="field-gradient"></div><div class="field-ticks" id="field-ticks"></div></div>
+  </section>
+  <section class="panel work-panel meter-panel">
+    <h2>Керування дослідом</h2>
+    <label class="power-control"><input id="power" type="checkbox"> Увімкнути світильник</label>
+    <div class="angle-heading"><label for="angle">Кут нахилу α</label><output id="angle-label" for="angle">0°</output></div>
+    <input type="range" min="-80" max="80" step="10" value="0" id="angle">
+    <div class="range-labels"><span>−80°</span><span>−40°</span><span>0°</span><span>+40°</span><span>+80°</span></div>
+    <p class="muted angle-note">«+» за годинниковою стрілкою, «−» проти годинникової стрілки (вигляд збоку).</p>
+    <div class="meter-display"><p>Люксметр · точка А</p><div class="meter-value"><output id="reading" aria-live="polite">–</output><span>лк</span></div></div>
+    <div class="meter-actions"><button class="button" id="measure" disabled type="button">Зняти показ</button><button class="button" id="record" disabled type="button">Записати показ</button></div>
+    <button class="control next-angle" id="next-position" type="button">Наступне незаповнене положення</button>
+    <p id="status" role="status" class="measurement-status">Увімкніть світильник для початку досліду.</p>
+  </section>
+</div>
+<section class="panel work-panel journal-panel">
+  <div class="work-heading"><h2>Таблиця 1.2. Результати вимірювань</h2><span id="journal-count" class="status-pill">0 із 17</span></div>
+  <p class="muted">Натисніть комірку таблиці, щоб встановити відповідний кут на стенді.</p>
+  <div class="table-scroll"><table class="journal-table"><thead><tr><th rowspan="2" scope="col">|α|, °</th><th colspan="2" scope="colgroup">Освітленість у точці А, лк</th></tr><tr><th scope="col">За годинниковою стрілкою (+α)</th><th scope="col">Проти годинникової стрілки (−α)</th></tr></thead><tbody id="journal"></tbody></table></div>
+  <div class="journal-actions"><button class="control" id="clear" type="button">Очистити таблицю</button><button class="button" id="export-csv" type="button" disabled>Завантажити CSV</button></div>
+</section>

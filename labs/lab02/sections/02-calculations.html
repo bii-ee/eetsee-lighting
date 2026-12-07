@@ -1,0 +1,39 @@
+<div class="panel work-panel">
+ <div class="work-heading"><h2>2. Графоаналітичний розрахунок освітленості</h2><span class="status-pill" id="c-variant"></span></div>
+ <p>Для кожної дослідної точки визначте кут β за номограмою, силу світла I<sub>β</sub> за КСС та обчисліть освітленість за формулою (2.1).</p>
+ <div class="c-pointbar"><label for="c-point">Дослідна точка</label><select id="c-point"></select><button class="control" id="c-next-top" type="button">Наступна нерозрахована точка</button><span class="muted" id="c-reading"></span></div>
+ <dl class="parameter-grid" id="c-params"></dl>
+ <details class="instructions"><summary>Порядок виконання розрахунку</summary><ol><li>Оберіть дослідну точку та проаналізуйте геометричні параметри.</li><li>За відношеннями x/H та y/H знайдіть позначену точку на номограмі. Натисніть на неї та підтвердьте відлік кнопкою «Зчитати β».</li><li>За визначеним кутом β знайдіть точку на КСС, натисніть на неї та підтвердьте відлік кнопкою «Зчитати I».</li><li>Обчисліть E, введіть результат та натисніть «Перевірити і записати».</li></ol></details>
+</div>
+<div class="panel work-panel">
+ <h2>Геометрична побудова</h2>
+ <div class="c-view c-point-buttons" id="c-geometry-points" role="group" aria-label="Вибір дослідної точки"></div>
+ <div class="c-split"><div><div id="c-geometry" class="c-graphic"></div><p class="muted c-caption">Вертикальний переріз у площині променя CA та план координатного планшета.</p></div><div class="table-scroll"><table class="journal-table c-geometry-table"><thead><tr><th>Величина</th><th>Формула</th><th>Значення</th></tr></thead><tbody id="c-geometry-table"></tbody></table></div></div>
+</div>
+<div class="panel work-panel" id="c-nomogram">
+ <h2>Номограма для визначення кута β</h2>
+ <p class="muted">Знайдіть перетин рівня x/H з кривою, що відповідає y/H. Для проміжного y/H показано інтерпольовану криву.</p>
+ <div class="c-view" role="group" aria-label="Масштаб номограми"><button type="button" class="control" id="c-zoom-in" aria-label="Збільшити масштаб">+</button><button type="button" class="control" id="c-zoom-out" aria-label="Зменшити масштаб">−</button><button type="button" class="control" id="c-zoom-reset">Початковий масштаб</button><span class="muted c-zoom-label" id="c-zoom-label"></span></div>
+ <div class="c-split"><div><div id="c-beta-plot" class="c-graphic"></div><p class="c-caption"><strong>Рисунок 2.4. Номограма для визначення кута β.</strong></p><div class="c-legend" id="c-beta-legend"></div></div>
+ <div class="c-side"><h3>Розрахункова точка</h3><div class="c-values" id="c-beta-coords"></div><p class="muted" id="c-beta-status" aria-live="polite"></p><div class="c-value-box" id="c-beta-readout">β: –</div><button type="button" class="button" id="c-beta-confirm" disabled>Зчитати β</button><button type="button" class="control" id="c-to-kss" disabled>До кривої сили світла</button></div></div>
+</div>
+<div class="panel work-panel" id="c-kss">
+ <h2>Крива сили світла (КСС)</h2>
+ <p class="muted">За підтвердженим кутом β визначте силу світла I<sub>β</sub> у канделах.</p>
+ <div class="c-view"><button type="button" class="control" id="c-detail" aria-pressed="true">Ділянка 0–5°</button><button type="button" class="control" id="c-full" aria-pressed="false">Повна КСС 0–60°</button></div>
+ <div class="c-split"><div><div class="c-graphic" id="c-i-plot"></div><p class="c-caption"><strong>Рисунок 2.5. Крива сили світла прожектора (додатна гілка).</strong></p></div><div class="c-side"><h3>Визначення сили світла</h3><div class="c-values" id="c-i-coords"></div><p class="muted" id="c-i-status" aria-live="polite"></p><div class="c-value-box" id="c-i-readout">I: –</div><button type="button" class="button" id="c-i-confirm" disabled>Зчитати I</button><button type="button" class="control" id="c-to-form" disabled>До розрахунку</button></div></div>
+</div>
+<div class="panel work-panel" id="c-form-panel">
+ <h2>Розрахунок освітленості за КСС</h2>
+ <p class="muted">Виконайте самостійний розрахунок із коефіцієнтом запасу k = 1,5. Показ люксметра E′ відповідає початковій освітленості без коефіцієнта запасу. Для розрахункової освітленості E застосуйте k = 1,5.</p>
+ <div class="c-formula"><div class="c-equation"><i>E</i> = <span class="c-fraction"><span><i>I</i><sub>β</sub> · cos³ α</span><span><i>H</i>² · <i>k</i></span></span></div><div class="c-equation muted"><i>E</i> = <span class="c-fraction"><span id="c-substitution"></span><span id="c-denominator"></span></span><span>, лк</span></div></div>
+ <form id="c-form"><div class="c-inputs"><label>Кут β, °<input id="c-beta" type="text" readonly placeholder="З номограми"></label><label>Сила світла I<sub>β</sub>, кд<input id="c-intensity" type="text" readonly placeholder="З КСС"></label><label>Освітленість E, лк<input id="c-result" type="text" inputmode="decimal" autocomplete="off" placeholder="Введіть результат" required></label></div>
+ <div class="c-actions"><button type="submit" class="button" id="c-save" disabled>Перевірити і записати</button><button class="control" type="button" id="c-next-bottom">Наступна нерозрахована точка</button></div></form>
+ <p id="c-feedback" class="c-feedback" aria-live="polite"></p>
+</div>
+<div class="panel work-panel">
+ <div class="work-heading"><h2>Результати розрахунків</h2><span id="c-count" class="status-pill"></span></div>
+ <p class="muted">Натисніть номер точки, щоб перейти до відповідного розрахунку.</p>
+ <div class="table-scroll"><table class="journal-table c-results"><thead><tr><th>Точка</th><th>OA, м</th><th>CA, м</th><th>x/H</th><th>y/H</th><th>α, °</th><th>β, °</th><th>I<sub>β</sub>, кд</th><th>E′, лк</th><th>E, лк</th></tr></thead><tbody id="c-table"></tbody></table></div>
+ <div class="journal-actions"><button type="button" class="control" id="c-clear">Очистити розрахунки</button><button type="button" class="button" id="c-csv">Завантажити CSV</button></div>
+</div>
